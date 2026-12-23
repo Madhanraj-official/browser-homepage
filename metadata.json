@@ -1,0 +1,6 @@
+{
+  "name": "Gruvbox Home",
+  "description": "Minimalist dark-mode developer browser homepage with a crisp dot-matrix pixel clock, bang-powered search bar, and customizable profile links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

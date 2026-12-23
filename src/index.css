@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Map app tokens strictly from Base16 variables defined in /public/theme.css */
+:root,
+[data-contrast="hard"] {
+  --gb-bg: var(--base00);
+  --gb-bg-hard: color-mix(in srgb, var(--base00) 82%, black);
+  --gb-bg-soft: var(--base01);
+  --gb-surface: color-mix(in srgb, var(--base01) 42%, var(--base00));
+  --gb-surface-hover: var(--base01);
+  --gb-border: var(--base01);
+  --gb-border-strong: var(--base02);
+  --gb-pixel-off: color-mix(in srgb, var(--base01) 28%, var(--base00));
+
+  --gb-fg: var(--base06);
+  --gb-fg-bright: var(--base07);
+  --gb-fg-muted: var(--base04);
+  --gb-fg-subtle: color-mix(in srgb, var(--base04) 65%, var(--base03));
+
+  --gb-red: var(--base08);
+  --gb-orange: var(--base09);
+  --gb-yellow: var(--base0A);
+  --gb-green: var(--base0B);
+  --gb-aqua: var(--base0C);
+  --gb-blue: var(--base0D);
+  --gb-purple: var(--base0E);
+  --gb-brown: var(--base0F);
+
+  --gb-accent: var(--base0A);
+  --gb-accent-dim: var(--base0F);
+  --gb-accent-soft: color-mix(in srgb, var(--gb-accent) 13%, transparent);
+}
+
+[data-contrast="medium"] {
+  --gb-bg-hard: color-mix(in srgb, var(--base00) 80%, black);
+  --gb-surface: color-mix(in srgb, var(--base01) 52%, var(--base00));
+  --gb-surface-hover: var(--base01);
+  --gb-pixel-off: color-mix(in srgb, var(--base01) 36%, var(--base00));
+}
+
+[data-contrast="soft"] {
+  --gb-bg-hard: color-mix(in srgb, var(--base00) 78%, black);
+  --gb-surface: color-mix(in srgb, var(--base01) 65%, var(--base00));
+  --gb-surface-hover: color-mix(in srgb, var(--base02) 55%, var(--base01));
+  --gb-pixel-off: color-mix(in srgb, var(--base01) 42%, var(--base00));
+}
+
+[data-accent="yellow"] {
+  --gb-accent: var(--base0A);
+  --gb-accent-dim: var(--base0F);
+  --gb-accent-soft: color-mix(in srgb, var(--base0A) 13%, transparent);
+}
+
+[data-accent="orange"] {
+  --gb-accent: var(--base09);
+  --gb-accent-dim: var(--base0F);
+  --gb-accent-soft: color-mix(in srgb, var(--base09) 13%, transparent);
+}
+
+[data-accent="aqua"] {
+  --gb-accent: var(--base0C);
+  --gb-accent-dim: var(--base0D);
+  --gb-accent-soft: color-mix(in srgb, var(--base0C) 13%, transparent);
+}
+
+[data-accent="green"] {
+  --gb-accent: var(--base0B);
+  --gb-accent-dim: var(--base0C);
+  --gb-accent-soft: color-mix(in srgb, var(--base0B) 13%, transparent);
+}
+
+[data-accent="blue"] {
+  --gb-accent: var(--base0D);
+  --gb-accent-dim: var(--base0C);
+  --gb-accent-soft: color-mix(in srgb, var(--base0D) 13%, transparent);
+}
+
+[data-accent="purple"] {
+  --gb-accent: var(--base0E);
+  --gb-accent-dim: var(--base0D);
+  --gb-accent-soft: color-mix(in srgb, var(--base0E) 13%, transparent);
+}
+
+[data-accent="red"] {
+  --gb-accent: var(--base08);
+  --gb-accent-dim: var(--base0F);
+  --gb-accent-soft: color-mix(in srgb, var(--base08) 13%, transparent);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: var(--base00);
+    color: var(--base06);
+    font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::selection {
+    background-color: var(--gb-accent);
+    color: var(--base00);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--base02) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--base02);
+    border-radius: 2px;
+  }
+}
+
+/* Swatch classes driven strictly by Base16 variables */
+.gb-swatch-hard { background-color: var(--base00); }
+.gb-swatch-medium { background-color: color-mix(in srgb, var(--base01) 35%, var(--base00)); }
+.gb-swatch-soft { background-color: color-mix(in srgb, var(--base01) 68%, var(--base00)); }
+
+.gb-accent-yellow { background-color: var(--base0A); }
+.gb-accent-orange { background-color: var(--base09); }
+.gb-accent-aqua { background-color: var(--base0C); }
+.gb-accent-green { background-color: var(--base0B); }
+.gb-accent-blue { background-color: var(--base0D); }
+.gb-accent-purple { background-color: var(--base0E); }
+.gb-accent-red { background-color: var(--base08); }
+
+/* UI utility classes */
+.gb-dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--base02) 48%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.gb-focus-ring:focus-visible {
+  outline: 2px solid var(--gb-accent);
+  outline-offset: 2px;
+}
+
+.gb-search-frame {
+  background-color: var(--gb-surface);
+  border-color: var(--gb-border-strong);
+  transition: border-color 150ms ease;
+}
+
+.gb-search-frame-active {
+  border-color: var(--gb-accent);
+}
+
+.gb-pixel-cell {
+  transition: fill 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+}
+
+.gb-pixel-colon {
+  transition: fill 180ms ease, opacity 180ms ease;
+}
+
+.gb-pixel-bar {
+  transition: fill 200ms ease, opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
